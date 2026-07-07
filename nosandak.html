@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosandak Case Study | Layan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* المتغيرات (هوية نُساندك - Nosandak) */
+        :root {
+            --bg-deep: #0a0c0a;      /* أسود بلمسة خضراء داكنة جداً */
+            --bg-surface: #111411;   
+            --accent-main: #69a369;  /* الأخضر الزاهي للنصوص */
+            --accent-dark: #1f2e1f;  /* الأخضر الداكن للأشكال والخلفيات */
+            --text-main: #f0f4f0;    
+            --text-muted: #8a998a;   
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; letter-spacing: -0.5px; margin: 0; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+
+        /* Navigation */
+        .nav-wrapper { padding: 40px 0; display: flex; justify-content: flex-start; }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 24px; border-radius: 50px;
+            background: #111411; border: 1px solid #1f251f;
+            color: #fff; text-decoration: none; font-weight: 500; font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover { background: #1a211a; transform: translateX(-5px); border-color: var(--accent-main); }
+        .btn-back svg { width: 16px; height: 16px; }
+
+        /* =========================================
+           Hero Section 
+           ========================================= */
+        .hero { 
+            display: flex; align-items: center; justify-content: space-between; 
+            margin-bottom: 80px; padding-top: 20px; gap: 40px;
+        }
+
+        .hero-content { flex: 1; max-width: 480px; border-left: 2px solid var(--accent-main); padding-left: 20px; }
+        
+        .hero-title { 
+            font-size: 55px; 
+            line-height: 1.1; 
+            margin-bottom: 10px; 
+            text-transform: capitalize; 
+        }
+        
+        .hero-desc { 
+            font-size: 22px; 
+            color: var(--text-muted); 
+            font-weight: 400; 
+            line-height: 1.4; 
+        }
+
+        .hero-visual { 
+            position: relative; 
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .hero-img { 
+            width: 100%; 
+            max-width: 500px; 
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); 
+        }
+
+        /* =========================================
+           Overview 
+           ========================================= */
+        .overview-section { margin-bottom: 80px; }
+        .overview-section h2 { font-size: 34px; margin-bottom: 15px; color: #fff; }
+        .overview-section p { font-size: 18px; color: #fff; font-weight: 500; line-height: 1.6; max-width: 900px; }
+
+        /* Meta Bar */
+        .meta-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+            background: rgba(255,255,255,0.03); border-radius: 20px; overflow: hidden;
+            margin-bottom: 80px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .meta-item { background: var(--bg-surface); padding: 30px; display: flex; align-items: flex-start; gap: 20px; }
+        .meta-icon-box { background: rgba(105, 163, 105, 0.1); padding: 12px; border-radius: 12px; display: flex; justify-content: center; align-items: center; border: 1px solid rgba(105, 163, 105, 0.2); }
+        .meta-icon-box img { width: 24px; height: 24px; object-fit: contain; }
+        .meta-info h5 { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; }
+        .meta-info p { font-size: 15px; color: var(--text-main); font-weight: 500; }
+        .tools-flex { display: flex; gap: 10px; }
+        .tools-flex img { width: 24px; height: 24px; border-radius: 6px; }
+
+        /* Cards Grid */
+        .info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 100px; }
+        .info-card {
+            background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(17,20,17,0) 100%);
+            border: 1px solid rgba(255,255,255,0.03); border-top: 2px solid var(--accent-main);
+            padding: 40px; border-radius: 24px; transition: 0.3s;
+        }
+        .info-card h3 { font-size: 22px; margin-bottom: 15px; color: #fff; }
+        .info-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+        /* =========================================
+           Final UI Showcase (بدون إضاءة معلقة، باستخدام الأشكال الدقيقة)
+           ========================================= */
+        .section-padding { padding: 40px 0 100px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+        .section-header { margin-bottom: 80px; }
+        .section-title { font-size: 36px; margin-bottom: 10px; display: inline-block; border-bottom: 3px solid var(--accent-main); padding-bottom: 5px; }
+
+        .showcase-wrapper { display: flex; flex-direction: column; gap: 140px; }
+        
+        .feature-row { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .feature-row.reverse { flex-direction: row-reverse; }
+
+        .feature-text { flex: 0 1 45%; z-index: 2; }
+        .feature-text h3 { font-size: 34px; margin-bottom: 15px; color: var(--text-main); }
+        .feature-text p { font-size: 17px; color: var(--text-main); font-weight: 400; line-height: 1.6; }
+
+        .feature-visual { flex: 0 1 50%; display: flex; justify-content: center; position: relative; transform: translateZ(0); }
+        
+        .mockup-phone { 
+            position: relative; z-index: 2; width: 100%; max-width: 250px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+            transition: transform 0.4s ease;
+        }
+        .feature-row:hover .mockup-phone { transform: translateY(-8px); }
+
+        /* الأشكال الهندسية المطابقة لتصميم الفيجما الخاص بـ Nosandak */
+        
+        /* 1. شكل الشاشة الأولى (مستطيل بحواف دقيقة وإطار) */
+        .shape-home {
+            position: absolute; right: 20%; top: 50%; transform: translateY(-50%);
+            width: 500px; height: 200px; 
+            background: var(--accent-dark); 
+            border: 2px solid rgba(105, 163, 105, 0.3);
+            border-radius: 16px;
+            z-index: 0;
+        }
+
+        /* 2. شكل الشاشة الثانية (مربع ناعم الأطراف) */
+        .shape-lost {
+            position: absolute; left: 10%; top: 50%; transform: translateY(-50%);
+            width: 600px; height: 280px; 
+            background: var(--accent-dark); 
+            border-radius: 30px;
+            z-index: 0;
+        }
+
+        /* 3. شكل الشاشة الثالثة (سحابة دائرية) */
+        .shape-guide-container { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; z-index: 0; }
+        .sg-1 { position: absolute; left: 0; top: 10%; width: 250px; height: 250px; background: var(--accent-dark); border-radius: 50%; }
+        .sg-2 { position: absolute; left: 20%; bottom: -20%; width: 300px; height: 300px; background: var(--accent-dark); border-radius: 50%; }
+        .sg-3 { position: absolute; right: 0; top: 20%; width: 280px; height: 280px; background: var(--accent-dark); border-radius: 50%; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: left; padding-top: 20px; margin-bottom: 60px; }
+            .hero-content { max-width: 100%; margin-bottom: 40px; border-left: none; padding-left: 0; }
+            .hero-visual { width: 100%; justify-content: center; }
+            
+            .meta-grid { grid-template-columns: 1fr; gap: 1px; }
+            .info-cards { grid-template-columns: 1fr; gap: 20px; }
+            
+            .feature-row, .feature-row.reverse { flex-direction: column; text-align: center; gap: 40px; }
+            .feature-text, .feature-visual { flex: 1 1 100%; width: 100%; }
+            .shape-home, .shape-lost { width: 100%; right: 0; left: 0; border-radius: 20px; }
+            
+            .showcase-wrapper { gap: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation -->
+        <div class="nav-wrapper">
+            <a href="index.html" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Portfolio
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Nosandak</h1>
+                <p class="hero-desc">is more than just an app, <br> it is a safety partner for every pilgrim</p>
+            </div>
+            <div class="hero-visual">
+                <img src="no1.png" alt="Nosandak App Preview" class="hero-img">
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <h2>Overview</h2>
+            <p>Nosandak is an iOS application designed to support pilgrims by providing emergency assistance, lost & found reporting, interactive maps, and a digital Hajj guide in one platform.</p>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="meta-grid">
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="no3_time.png" alt="Time"></div>
+                <div class="meta-info">
+                    <h5>Timeline</h5>
+                    <p>4 Weeks</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="no2_avatar.png" alt="Role"></div>
+                <div class="meta-info">
+                    <h5>My Role</h5>
+                    <p>UI/UX Designer & iOS Dev</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="n1Vector.png" alt="Tools"></div>
+                <div class="meta-info">
+                    <h5>Tech Stack</h5>
+                    <div class="tools-flex">
+                        <img src="figmaa.png" alt="Figma">
+                        <img src="xx.png" alt="Xcode">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge & Solution -->
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>Challenge</h3>
+                <p>Pilgrims often face challenges such as getting lost, locating important services, or requesting immediate assistance during Hajj and Umrah. Existing solutions are fragmented and do not cover all essential services in one place.</p>
+            </div>
+            <div class="info-card">
+                <h3>Solution</h3>
+                <p>Nosandak provides an all-in-one platform that helps pilgrims through SOS emergency requests, lost & found reporting, interactive maps, and a comprehensive Hajj guide, making their journey safer and more convenient.</p>
+            </div>
+        </div>
+
+        <!-- Final UI Showcase -->
+        <div class="section-padding">
+            <div class="section-header">
+                <h2 class="section-title">Final UI</h2>
+            </div>
+
+            <div class="showcase-wrapper">
+                
+                <!-- Home Screen -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <h3>Home Screen</h3>
+                        <p>Provides quick access to all essential Hajj services.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="shape-home"></div>
+                        <img src="no2.png" alt="Home Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Lost & Found -->
+                <div class="feature-row reverse">
+                    <div class="feature-text">
+                        <h3>Lost & Found</h3>
+                        <p>Allows pilgrims to report and search for lost belongings.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="shape-lost"></div>
+                        <img src="no3.png" alt="Lost & Found Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Hajj Guide -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <h3>Hajj Guide</h3>
+                        <p>Offers step-by-step guidance and important pilgrimage information.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="shape-guide-container">
+                            <div class="sg-1"></div>
+                            <div class="sg-2"></div>
+                            <div class="sg-3"></div>
+                        </div>
+                        <img src="no4.png" alt="Hajj Guide Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

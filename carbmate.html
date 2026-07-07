@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarbMate Case Study | Layan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* المتغيرات (هوية CarbMate) */
+        :root {
+            --bg-deep: #0a0c0e;      
+            --bg-surface: #111417;   
+            --accent-main: #dcb346;  /* الأصفر المطابق للصورة */
+            --text-main: #f0f4f8;    
+            --text-muted: #889ba8;   
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; letter-spacing: -0.5px; margin: 0; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+
+        /* زر الرجوع (مطابق لتصميمك) */
+        .nav-wrapper { padding: 40px 0; display: flex; justify-content: flex-start; }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 24px; border-radius: 50px;
+            background: #111417; border: 1px solid #1f2529;
+            color: #fff; text-decoration: none; font-weight: 500; font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover { background: #1a1e23; transform: translateX(-5px); }
+        .btn-back svg { width: 16px; height: 16px; }
+
+        /* =========================================
+           Hero Section (مطابق لـ Screenshot 1)
+           ========================================= */
+        .hero { 
+            display: flex; align-items: center; justify-content: space-between; 
+            margin-bottom: 80px; padding-top: 20px;
+        }
+
+        .hero-content { flex: 1; max-width: 480px; }
+        
+        .hero-title { 
+            font-size: 60px; 
+            line-height: 1.1; 
+            margin-bottom: 15px; 
+            text-transform: uppercase; 
+        }
+        
+        .hero-subtitle { 
+            font-size: 17px; 
+            color: var(--accent-main); 
+            font-family: 'Inter', sans-serif; 
+            font-weight: 500; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            margin-bottom: 35px; 
+        }
+        
+        .hero-desc { 
+            font-size: 16px; 
+            color: var(--text-muted); 
+            font-weight: 400; 
+            line-height: 1.6; 
+        }
+
+        .hero-visual { 
+            position: relative; 
+            width: 450px; 
+            height: 520px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* الإضاءة الخلفية الصفراء */
+        .hero-glow {
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(220, 179, 70, 0.12) 0%, rgba(0,0,0,0) 60%);
+            z-index: 0; pointer-events: none;
+        }
+
+        /* ترتيب الجوالين بالضبط زي الصورة */
+        .hero-phone-back { 
+            position: absolute; 
+            top: 0; right: 0; 
+            width: 230px; 
+            z-index: 1; 
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5)); 
+        }
+        
+        .hero-phone-front { 
+            position: absolute; 
+            bottom: -20px; left: 30px; 
+            width: 260px; 
+            z-index: 2; 
+            filter: drop-shadow(0 30px 50px rgba(0,0,0,0.7)); 
+        }
+
+        /* =========================================
+           Overview (مطابق لـ Screenshot 2)
+           ========================================= */
+        .overview-section { margin-bottom: 80px; }
+        .overview-section h2 { font-size: 34px; margin-bottom: 15px; color: #fff; }
+        .overview-section p { font-size: 18px; color: #fff; font-weight: 600; line-height: 1.5; max-width: 900px; }
+
+        /* Meta Bar (نفس السيستم) */
+        .meta-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+            background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden;
+            margin-bottom: 80px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .meta-item { background: var(--bg-surface); padding: 30px; display: flex; align-items: flex-start; gap: 20px; }
+        .meta-icon-box { background: rgba(220, 179, 70, 0.1); padding: 12px; border-radius: 12px; display: flex; justify-content: center; align-items: center; border: 1px solid rgba(220, 179, 70, 0.2); }
+        .meta-icon-box img { width: 24px; height: 24px; object-fit: contain; }
+        .meta-info h5 { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; }
+        .meta-info p { font-size: 15px; color: var(--text-main); font-weight: 500; }
+        .tools-flex { display: flex; gap: 10px; }
+        .tools-flex img { width: 24px; height: 24px; border-radius: 6px; }
+
+        /* Cards Grid */
+        .info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 100px; }
+        .info-card {
+            background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(15,21,25,0) 100%);
+            border: 1px solid rgba(255,255,255,0.03); border-top: 2px solid var(--accent-main);
+            padding: 40px; border-radius: 24px; transition: 0.3s;
+        }
+        .info-card h3 { font-size: 22px; margin-bottom: 15px; }
+        .info-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+        /* Final UI Showcase (نفس السيستم المرتب) */
+        .section-padding { padding: 40px 0 100px 0; }
+        .section-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 80px; }
+        .section-title { font-size: 40px; margin-bottom: 15px; }
+        .section-desc { font-size: 18px; color: var(--text-muted); max-width: 700px; font-weight: 300; }
+
+        .showcase-wrapper { display: flex; flex-direction: column; gap: 120px; }
+        
+        .feature-row { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .feature-row.reverse { flex-direction: row-reverse; }
+
+        .feature-text { flex: 0 1 45%; }
+        .feature-num { font-family: 'Archivo Black', sans-serif; font-size: 70px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.08); line-height: 1; margin-bottom: -15px; position: relative; z-index: -1; }
+        .feature-text h3 { font-size: 32px; margin-bottom: 15px; color: var(--text-main); }
+        .feature-text p { font-size: 16px; color: var(--text-muted); font-weight: 300; line-height: 1.7; }
+
+        .feature-visual { flex: 0 1 50%; display: flex; justify-content: center; position: relative; }
+        
+        .glow-spot {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100%; height: 100%; 
+            background: radial-gradient(circle, rgba(220, 179, 70, 0.15) 0%, rgba(0,0,0,0) 60%);
+            z-index: 0; pointer-events: none;
+        }
+        
+        .mockup-phone { 
+            position: relative; z-index: 2; width: 100%; max-width: 260px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+            transition: transform 0.4s ease;
+        }
+        .feature-row:hover .mockup-phone { transform: translateY(-8px); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 20px; margin-bottom: 60px; }
+            .hero-content { max-width: 100%; margin-bottom: 40px; }
+            .hero-visual { width: 100%; height: 450px; }
+            .hero-phone-back { right: 10%; width: 200px; }
+            .hero-phone-front { left: 10%; width: 230px; }
+            
+            .overview-section { text-align: center; }
+            .overview-section p { margin: 0 auto; font-size: 16px; }
+
+            .meta-grid { grid-template-columns: 1fr; gap: 1px; }
+            .info-cards { grid-template-columns: 1fr; gap: 20px; }
+            
+            .feature-row, .feature-row.reverse { flex-direction: column; text-align: center; gap: 40px; }
+            .feature-text, .feature-visual { flex: 1 1 100%; }
+            .feature-num { display: none; }
+            .showcase-wrapper { gap: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation -->
+        <div class="nav-wrapper">
+            <a href="index.html" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Portfolio
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">CARBMATE</h1>
+                <div class="hero-subtitle">SMART CARB & INSULIN TRACKER</div>
+                <p class="hero-desc">CarbMate is an AI-powered iOS application that helps parents estimate carbohydrate intake and insulin doses for children with diabetes using food recognition technology.</p>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-glow"></div>
+                <img src="ca1.png" alt="CarbMate Logo Screen" class="hero-phone-back">
+                <img src="ca2.png" alt="CarbMate Home Screen" class="hero-phone-front">
+            </div>
+        </div>
+
+        <!-- Overview Section (تم إضافته هنا بناءً على الصورة) -->
+        <div class="overview-section">
+            <h2>Overview</h2>
+            <p>CarbMate is an AI-powered iOS application that helps parents estimate carbohydrate intake and insulin doses for children with diabetes using food recognition technology.</p>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="meta-grid">
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="c3_time.png" alt="Time"></div>
+                <div class="meta-info">
+                    <h5>Timeline</h5>
+                    <p>4 Weeks</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="C3_avatarpng.png" alt="Role"></div>
+                <div class="meta-info">
+                    <h5>My Role</h5>
+                    <p>UI/UX Designer & iOS Dev</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="c3_vector.png" alt="Tools"></div>
+                <div class="meta-info">
+                    <h5>Tech Stack</h5>
+                    <div class="tools-flex">
+                        <img src="figmaa.png" alt="Figma">
+                        <img src="xx.png" alt="Xcode">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge & Solution -->
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>Challenge</h3>
+                <p>Parents often find it difficult to accurately calculate carbs per meal, making insulin dosing stressful and increasing the risk of inaccurate calculations.</p>
+            </div>
+            <div class="info-card">
+                <h3>Solution</h3>
+                <p>CarbMate uses AI to instantly scan food, calculate carbs, and recommend insulin doses, helping parents make faster and more accurate health decisions.</p>
+            </div>
+        </div>
+
+        <!-- Final UI Showcase -->
+        <div class="section-padding">
+            <div class="section-header">
+                <h2 class="section-title">Final UI</h2>
+                <p class="section-desc">A deep dive into the user-friendly interface designed specifically to make daily health management stress-free.</p>
+            </div>
+
+            <div class="showcase-wrapper">
+                
+                <!-- User Profile Screen -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <div class="feature-num">01</div>
+                        <h3>User Profile</h3>
+                        <p>Stores child information for personalized insulin calculations, ensuring every dose recommendation is tailored and safe.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="glow-spot"></div>
+                        <img src="c4.png" alt="User Profile Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Home Screen -->
+                <div class="feature-row reverse">
+                    <div class="feature-text">
+                        <div class="feature-num">02</div>
+                        <h3>Home Screen</h3>
+                        <p>Quick access to meal calculation and previous records. The bright, welcoming UI reduces anxiety and makes daily tracking engaging.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="glow-spot"></div>
+                        <img src="c3.png" alt="Home Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Dose Result -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <div class="feature-num">03</div>
+                        <h3>Dose Result</h3>
+                        <p>Displays the recommended insulin dose based on detected carbohydrates clearly and instantly, minimizing the chance of human error.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <!-- إضاءة بلون وردي خفيف يتناسب مع الشاشة -->
+                        <div class="glow-spot" style="background: radial-gradient(circle, rgba(255, 182, 193, 0.15) 0%, rgba(0,0,0,0) 60%);"></div>
+                        <img src="c5.png" alt="Dose Result Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

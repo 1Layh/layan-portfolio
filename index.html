@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layan Albarghash | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Babylonica&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات عامة */
+        html { scroll-behavior: smooth; }
+        body { 
+            background: linear-gradient(135deg, #141414 10%, #151416 29%, #1A0E2D 63%, #141414 100%);
+            color: #f6f5f9; 
+            font-family: 'Archivo Black', sans-serif; 
+            margin: 0; padding: 0; overflow-x: hidden;
+        }
+        
+        /* شريط التنقل الثابت والشفاف */
+        nav { 
+            display: flex; 
+            justify-content: flex-end; 
+            padding: 25px 60px; 
+            gap: 30px; 
+            font-size: 14px; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            z-index: 100; 
+            background: rgba(20, 20, 20, 0.4); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: all 0.3s ease;
+        }
+        nav a { color: #f6f5f9; text-decoration: none; transition: color 0.3s ease; letter-spacing: 1px; }
+        nav a:hover { color: #8b6dde; }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+        h1 { font-size: 110px; margin: 0; line-height: 0.9; position: relative; z-index: 2; white-space: nowrap; }
+        .bg-scribble { 
+            font-family: 'Babylonica', cursive; font-size: 350px; position: absolute; z-index: 1; 
+            background: linear-gradient(to bottom, #2F1B53, #6A3CB9 45%, #2F1B53);
+            -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0.7;
+        }
+
+        /* About Section */
+        .about-section { padding: 100px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+        .about-title { font-size: 80px; position: relative; display: inline-block; white-space: nowrap; margin: 0; z-index: 2; }
+        .about-title::before { content: ''; position: absolute; left: -40px; top: 10%; bottom: 10%; width: 5px; background-color: #8b6dde; }
+        .me-graphic { width: 140px; position: absolute; top: -10px; right: -40px; }
+        .about-text { font-size: 24px; line-height: 1.6; color: #d1cddc; font-family: sans-serif; margin-top: 30px; }
+
+        /* Timeline */
+        .timeline { border-left: 2px solid rgba(255, 255, 255, 0.2); padding-left: 40px; position: relative; margin-top: 20px; }
+        .timeline-item { margin-bottom: 50px; position: relative; }
+        .timeline-item::before { 
+            content: ''; position: absolute; left: -46px; top: 8px; width: 10px; height: 10px; 
+            border-radius: 50%; background-color: #f6f5f9; 
+        }
+        .timeline-item:first-child::before { background-color: #8b6dde; box-shadow: 0 0 10px #8b6dde; }
+        .timeline-date { border: 1px solid #6A3CB9; border-radius: 20px; padding: 5px 20px; font-size: 14px; font-family: sans-serif; display: inline-block; margin-bottom: 15px; background-color: rgba(106, 60, 185, 0.1); }
+        .timeline-title { font-size: 22px; margin: 0 0 5px 0; letter-spacing: 1px; }
+        .timeline-desc { font-family: sans-serif; font-size: 16px; color: #a39eb3; margin: 0; }
+
+        /* Skills Section */
+        .skills-section { padding: 100px 10%; position: relative; }
+        .skills-header { position: relative; margin-bottom: 60px; }
+        .skills-title { font-size: 80px; position: relative; z-index: 2; margin: 0; }
+        .skills-bg-text { font-family: 'Babylonica', cursive; font-size: 220px; color: #6A3CB9; opacity: 0.5; position: absolute; top: -90px; left: -30px; z-index: 1; pointer-events: none; }
+        .skill-row { display: flex; align-items: flex-start; gap: 30px; padding: 40px 0; border-top: 1px solid #332d4a; transition: background-color 0.3s; }
+        .skill-row:hover { background-color: rgba(255,255,255,0.02); }
+        .skill-icon { width: 50px; height: 50px; }
+        .skill-heading { font-size: 24px; margin: 0 0 15px 0; letter-spacing: 1px; }
+        .skill-items { display: flex; gap: 40px; font-size: 18px; color: #d1cddc; font-family: sans-serif; font-weight: 500; flex-wrap: wrap; }
+
+        /* Projects Section */
+        .projects-section { padding: 100px 10%; border-top: 1px solid #1f1b2e; }
+        .projects-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
+        .projects-title-container { position: relative; }
+        .projects-title { font-size: 80px; margin: 0; position: relative; z-index: 2; }
+        .pr-scribble { font-family: 'Babylonica', cursive; font-size: 220px; color: #6A3CB9; opacity: 0.5; position: absolute; top: -90px; left: -30px; z-index: 1; pointer-events: none; }
+        .projects-header-desc { font-family: sans-serif; font-size: 18px; color: #a39eb3; max-width: 400px; line-height: 1.5; }
+        
+        .subsection-title { font-size: 40px; margin: 40px 0 10px 0; }
+        .subsection-desc { font-family: sans-serif; font-size: 16px; color: #a39eb3; margin-bottom: 30px; max-width: 600px; line-height: 1.5; }
+
+        /* Cards */
+        .project-card { 
+            background-color: #211e29; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; 
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .project-card:hover { 
+            transform: translateY(-12px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6); 
+        }
+        .card-image-area { background: linear-gradient(180deg, #4b2682 0%, #1c152e 100%); width: 100%; height: 350px; position: relative; overflow: hidden; }
+        .card-image-area img { transition: transform 0.5s ease; }
+        .project-card:hover .card-image-area img { transform: scale(1.05); }
+        
+        .card-image-area.small { height: 280px; }
+        .card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-tags { color: #8b6dde; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-bottom: 15px; font-family: sans-serif; text-transform: uppercase; }
+        .card-app-row { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px; }
+        .card-app-icon { width: 50px; height: 50px; border-radius: 12px; object-fit: cover; background-color: #fff; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .card-app-title { font-size: 22px; margin: 0 0 5px 0; }
+        .card-app-desc { font-family: sans-serif; font-size: 14px; color: #d1cddc; margin: 0; line-height: 1.4; }
+        .view-link { color: #8b6dde; font-family: sans-serif; font-size: 14px; text-decoration: none; font-weight: bold; align-self: flex-end; margin-top: auto; transition: 0.3s; }
+        .view-link:hover { color: #fff; }
+
+        .featured-wrapper { width: 450px; margin-bottom: 80px; max-width: 100%; }
+        .additional-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; width: 100%; }
+
+        /* Connect Section - تم حل مشكلة الاختفاء هنا */
+        .connect-section { 
+            text-align: center; 
+            padding: 100px 10% 50px 10%; 
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle at center, rgba(106, 60, 185, 0.15) 0%, transparent 70%);
+        }
+        .connect-title-container { position: relative; display: inline-block; margin-bottom: 40px; z-index: 3; }
+        .connect-title { font-size: 80px; margin: 0; position: relative; z-index: 2; letter-spacing: 2px; }
+        .connect-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120%; z-index: 1; pointer-events: none; opacity: 0.7; }
+        
+        .buttons-row { 
+            display: flex; justify-content: center; gap: 20px; 
+            position: relative; z-index: 3; margin-bottom: 60px; 
+        }
+        .connect-btn { 
+            border: 1.5px solid #6A3CB9; 
+            background-color: #241a35; 
+            color: #f6f5f9; 
+            padding: 12px 40px; 
+            border-radius: 50px; 
+            font-size: 20px; 
+            font-family: sans-serif; 
+            text-decoration: none; 
+            transition: all 0.3s ease;
+        }
+        .connect-btn:hover { 
+            background-color: #6A3CB9; 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 20px rgba(106, 60, 185, 0.3); 
+        }
+
+        .phone-mockup {
+            width: 340px; 
+            max-width: 90vw;
+            position: relative;
+            z-index: 2;
+            display: block;
+            margin: 0 auto; 
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); 
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .about-section { grid-template-columns: 1fr; gap: 50px; }
+            .additional-grid { grid-template-columns: repeat(2, 1fr); }
+            h1 { font-size: 80px; }
+            .bg-scribble { font-size: 250px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px; justify-content: center; flex-wrap: wrap; gap: 15px; background: rgba(20, 20, 20, 0.8); }
+            section { padding: 80px 5% 60px 5%; }
+            h1 { font-size: 60px; }
+            .bg-scribble { font-size: 150px; top: 10%; }
+            
+            .about-title, .skills-title, .projects-title { font-size: 50px; }
+            .about-title::before { left: -20px; }
+            .me-graphic { width: 80px; right: -10px; top: -20px; }
+            .about-text { font-size: 18px; }
+            
+            .skills-bg-text, .pr-scribble { font-size: 120px; top: -40px; left: -10px; }
+            .skill-row { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .skill-items { gap: 15px; font-size: 16px; }
+            
+            .projects-header-row { flex-direction: column; align-items: flex-start; }
+            .featured-wrapper { width: 100%; }
+            .additional-grid { grid-template-columns: 1fr; } 
+            
+            .connect-title { font-size: 45px; }
+            .phone-mockup { width: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#connect">CONNECT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#about">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="CVLayan_abdulmalik.png" target="_blank">CV</a>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="bg-scribble">lay</div>
+        <div style="text-align:center; z-index:2;">
+            <h1>LAYAN<br>ALBARGHASH</h1>
+            <p style="font-size: 22px; color: #b7b3c4; margin-top: 15px;">Designer & Developer</p>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div>
+            <h2 class="about-title">ABOUT ME<img src="Group 2.png" class="me-graphic" alt="" loading="lazy"></h2>
+            <p class="about-text">Hi, I'm Layan. I design intuitive digital experiences that combine thoughtful UI/UX design with native iOS development. I enjoy transforming ideas into products that are simple, functional, and meaningful.</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">2025 - 2026</span>
+                <h3 class="timeline-title">Apple Developer Academy</h3>
+                <p class="timeline-desc">Developer Trainee (9-Month Program)</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">Dec 2024 - Jan 2025</span>
+                <h3 class="timeline-title">Apple Developer Academy</h3>
+                <p class="timeline-desc">Foundation Program</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">2024 - 2026</span>
+                <h3 class="timeline-title">Princess Nourah University</h3>
+                <p class="timeline-desc">Diploma in Information Technology</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+        <div class="skills-header">
+            <div class="skills-bg-text">SK</div> 
+            <h2 class="skills-title">SKILLS</h2>
+        </div>
+        
+        <div class="skill-row">
+            <img src="iconamoon_pen-fill.png" class="skill-icon" alt="" loading="lazy">
+            <div class="skill-content">
+                <h3 class="skill-heading">DESIGN</h3>
+                <div class="skill-items"><span>UI/UX Design</span><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>Sketch</span></div>
+            </div>
+        </div>
+
+        <div class="skill-row">
+            <img src="mingcute_code-fill.png" class="skill-icon" alt="" loading="lazy">
+            <div class="skill-content">
+                <h3 class="skill-heading">DEVELOPMENT</h3>
+                <div class="skill-items"><span>SwiftUI</span><span>Supabase</span><span>Git</span></div>
+            </div>
+        </div>
+
+        <div class="skill-row">
+            <img src="ooui_code.png" class="skill-icon" alt="" loading="lazy">
+            <div class="skill-content">
+                <h3 class="skill-heading">PROGRAMMING</h3>
+                <div class="skill-items"><span>Swift</span><span>Python</span><span>HTML</span><span>CSS</span></div>
+            </div>
+        </div>
+
+        <div class="skill-row">
+            <img src="streamline.png" class="skill-icon" alt="" loading="lazy">
+            <div class="skill-content">
+                <h3 class="skill-heading">SOFT SKILLS</h3>
+                <div class="skill-items"><span>Problem Solving</span><span>Communication</span><span>Teamwork</span><span>Adaptability</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <div class="projects-header-row">
+            <div class="projects-title-container">
+                <div class="pr-scribble">PR</div>
+                <h2 class="projects-title">PROJECTS</h2>
+            </div>
+            <p class="projects-header-desc">A collection of projects where design, strategy, and development come together to solve real user problems.</p>
+        </div>
+
+        <div class="featured-wrapper">
+            <h3 class="subsection-title">Featured Project</h3>
+            <p class="subsection-desc">A fully developed iOS application presented as a complete case study, covering the design process, implementation, and final product.</p>
+            
+            <div class="project-card">
+                <div class="card-image-area">
+                    <img src="PAWP.png" alt="PawPin Interface" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <span class="card-tags">UI/UX DESIGN • iOS APP</span>
+                    <div class="card-app-row">
+                        <img src="pawpin.png" alt="PawPin Icon" class="card-app-icon" loading="lazy">
+                        <div>
+                            <h4 class="card-app-title">PawPin</h4>
+                            <p class="card-app-desc">A platform that connects lost pets with their owners through smart matching.</p>
+                        </div>
+                    </div>
+                    <a href="pawpin.html" class="view-link">View Case Study ↗</a>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="subsection-title">Additional Projects</h3>
+            <p class="subsection-desc">A collection of selected UI/UX designs created across different mobile application projects.</p>
+            
+            <div class="additional-grid">
+                <div class="project-card">
+                    <div class="card-image-area small">
+                        <img src="NOSAN.png" alt="Nosandak Interface" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tags">UI/UX DESIGN • iOS APP</span>
+                        <div class="card-app-row">
+                            <img src="nosandk.png" alt="Nosandak Icon" class="card-app-icon" loading="lazy">
+                            <div>
+                                <h4 class="card-app-title">Nosandak</h4>
+                                <p class="card-app-desc">A platform focusing on reporting and recovering personal belongings.</p>
+                            </div>
+                        </div>
+                        <a href="nosandak.html" class="view-link">Explore Concept ↗</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="card-image-area small">
+                        <img src="CARB.png" alt="CarbMate Interface" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tags">UI/UX DESIGN • iOS APP</span>
+                        <div class="card-app-row">
+                            <img src="Carb mate - 7.PNG" alt="CarbMate Icon" class="card-app-icon" loading="lazy">
+                            <div>
+                                <h4 class="card-app-title">CarbMate</h4>
+                                <p class="card-app-desc">A nutrition tracking app that helps users make healthier choices every day.</p>
+                            </div>
+                        </div>
+                        <a href="carbmate.html" class="view-link">Explore Concept ↗</a>
+                    </div>
+                </div>
+
+              <div class="project-card">
+                    <div class="card-image-area small">
+                        <img src="WALKER.png" alt="WalkerGates Interface" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tags">UI/UX DESIGN • iOS APP</span>
+                        <div class="card-app-row">
+                            <img src="wg.png" alt="WalkerGates Icon" class="card-app-icon" loading="lazy">
+                            <div>
+                                <h4 class="card-app-title">WalkerGates</h4>
+                                <p class="card-app-desc">A gamified fitness experience where players compete to capture virtual gates, transforming everyday walks into exciting challenges.</p>
+                            </div>
+                        </div>
+                        <a href="walkergates.html" class="view-link">Explore Concept ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="connect-section" id="connect">
+        <div class="connect-title-container">
+            <img src="connect-box.png" class="connect-box" alt="" loading="lazy">
+            <h2 class="connect-title">LET'S CONNECT</h2>
+        </div>
+        
+        <div class="buttons-row">
+            <a href="mailto:layannabdulmalik@gmail.com" class="connect-btn">Email</a>
+            <a href="https://www.linkedin.com/in/layan-abdulmalik-260b92384/" class="connect-btn" target="_blank">LinkedIn</a>
+        </div>
+
+        <img src="layhi.png" alt="Layan Phone Mockup" class="phone-mockup" loading="lazy">
+    </section>
+
+    <script>
+        // إيقاف المتصفح من استعادة النزول السابق
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        
+        // مسح الـ Hash (#) من الرابط بدون إعادة تحميل الصفحة
+        window.addEventListener('load', function() {
+            if (window.location.hash) {
+                history.replaceState("", document.title, window.location.pathname + window.location.search);
+            }
+            // إجبار المتصفح يروح لفوق تماماً (للهيدر) 
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 10);
+        });
+    </script>
+</body>
+</html>

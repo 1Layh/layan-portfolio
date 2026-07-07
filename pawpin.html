@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPin Case Study | Layan Albarghash</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* الإعدادات والألوان الاحترافية */
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-card: #1c1c1c;
+            --text-primary: #ffffff;
+            --text-secondary: #9e9e9e;
+            --accent: #F6B144;
+            --accent-glow: rgba(246, 177, 68, 0.15);
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        * { box-sizing: border-box; }
+        
+        html { scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle at top right, var(--accent-glow) 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(139, 109, 222, 0.1) 0%, transparent 40%);
+            color: var(--text-primary); 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; margin: 0; font-weight: normal; }
+        p { line-height: 1.7; color: var(--text-secondary); margin: 0; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 5%; }
+
+        /* Navigation */
+        .top-bar { margin-bottom: 60px; display: flex; justify-content: space-between; align-items: center; }
+        .back-btn {
+            background: var(--bg-secondary); border: 1px solid var(--border-subtle);
+            border-radius: 30px; padding: 10px 24px; display: inline-flex; align-items: center; gap: 12px;
+            color: var(--text-secondary); text-decoration: none; font-weight: 600; font-size: 14px;
+            transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .back-btn:hover { color: var(--text-primary); transform: translateX(-5px); border-color: rgba(255,255,255,0.1); }
+        .back-btn span { color: #8b6dde; font-size: 20px; line-height: 0; }
+
+        /* Hero Section */
+        .hero-section { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 80px; gap: 40px; flex-wrap: wrap; 
+        }
+        .hero-content { flex: 1; min-width: 300px; }
+        .hero-title { font-size: 72px; line-height: 1; margin-bottom: 15px; letter-spacing: -2px; }
+        .hero-subtitle { font-size: 38px; color: var(--accent); font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.2; margin-bottom: 40px; }
+        
+        /* تعديل الـ Badge عشان يصير زر قابل للضغط */
+        .badge {
+            background: rgba(74, 144, 226, 0.1); border: 1px solid rgba(74, 144, 226, 0.2);
+            border-radius: 12px; padding: 12px 20px; display: inline-flex; align-items: center; gap: 12px;
+            font-size: 14px; font-weight: 600; color: #4A90E2; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            text-decoration: none; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .badge:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(0,0,0,0.3); }
+        .badge img { width: 22px; }
+
+        /* Hero Phones Animation */
+        .hero-phones { position: relative; width: 400px; height: 450px; perspective: 1000px; }
+        .phone-back { 
+            position: absolute; right: 20px; top: 0; width: 220px; 
+            transform: rotate(5deg) scale(0.9); opacity: 0.6; transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            filter: blur(1px);
+        }
+        .phone-front { 
+            position: absolute; left: 0; top: 40px; width: 250px; 
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.8)); transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .hero-phones:hover .phone-back { transform: rotate(0deg) scale(0.95) translateX(-20px); opacity: 0.8; filter: blur(0); }
+        .hero-phones:hover .phone-front { transform: translateY(-15px) scale(1.02); filter: drop-shadow(0 40px 50px rgba(0,0,0,0.9)); }
+
+        /* Meta Bar */
+        .meta-bar {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-main));
+            border: 1px solid var(--border-subtle); border-radius: 24px; padding: 30px 40px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px;
+            margin-bottom: 80px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .meta-item { display: flex; align-items: center; gap: 15px; }
+        .meta-icon { background: rgba(255,255,255,0.03); padding: 12px; border-radius: 14px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--border-subtle); }
+        .meta-item img { width: 28px; }
+        .meta-text span { display: block; color: var(--accent); font-size: 11px; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 4px; }
+        .meta-text strong { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+        .tools-row { display: flex; gap: 8px; margin-top: 6px; }
+        .tools-row img { width: 24px; border-radius: 6px; }
+
+        /* Text & Cards Section */
+        .section-header { font-size: 32px; margin-bottom: 20px; letter-spacing: 1px; }
+        .overview-text { font-size: 18px; max-width: 850px; margin-bottom: 50px; font-weight: 400; color: #b3b3b3; }
+        
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 80px; }
+        .info-card { 
+            background: var(--bg-card); border-radius: 20px; padding: 35px;
+            border: 1px solid var(--border-subtle); position: relative; overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.1); }
+        .info-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--accent); }
+        .info-card h3 { font-family: 'Inter', sans-serif; font-weight: 800; font-size: 20px; margin-bottom: 15px; color: var(--text-primary); }
+        .info-card p { font-size: 15px; }
+
+        /* User Flow */
+        .flow-container { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 24px; padding: 40px; margin-bottom: 80px; }
+        .flow-item { margin-bottom: 50px; }
+        .flow-item:last-child { margin-bottom: 0; }
+        .flow-item h4 { font-family: 'Inter', sans-serif; font-size: 18px; margin-bottom: 8px; color: var(--text-primary); }
+        .flow-item p { margin-bottom: 25px; font-size: 15px; }
+        .flow-img { width: 100%; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.02); }
+
+        /* Modern Dividers */
+        .modern-divider { display: flex; justify-content: center; gap: 8px; margin: 80px 0; }
+        .modern-divider span { display: block; height: 4px; background: var(--accent); border-radius: 4px; }
+        .modern-divider span:nth-child(1) { width: 40px; opacity: 0.3; }
+        .modern-divider span:nth-child(2) { width: 80px; opacity: 0.6; }
+        .modern-divider span:nth-child(3) { width: 40px; opacity: 1; }
+
+        /* Premium Showcase Screens */
+        .showcase-grid { display: flex; flex-direction: column; gap: 100px; }
+        
+        .showcase-panel {
+            display: flex; align-items: center; justify-content: space-between;
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            border: 1px solid var(--border-subtle); border-radius: 30px;
+            padding: 0 60px; height: 320px; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .panel-reverse { flex-direction: row-reverse; }
+
+        .panel-text { width: 40%; z-index: 2; }
+        .panel-text h3 { color: var(--accent); font-size: 28px; margin-bottom: 12px; }
+        .panel-text p { font-size: 16px; font-weight: 500; }
+
+        .panel-visual { position: relative; width: 40%; height: 100%; display: flex; justify-content: center; }
+        
+        .mockup-img { 
+            position: absolute; bottom: -40px; width: 240px; z-index: 3;
+            filter: drop-shadow(0 30px 40px rgba(0,0,0,0.6)); transition: transform 0.4s ease;
+        }
+        .showcase-panel:hover .mockup-img { transform: translateY(-10px); }
+
+        .decor-icon { position: absolute; z-index: 1; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2)); }
+        
+        /* Specific panel tweaks */
+        .splash-panel .decor-icon { left: -60px; top: 50%; transform: translateY(-50%); width: 140px; opacity: 0.8; }
+        
+        .home-panel::after {
+            content: ''; position: absolute; left: 0; bottom: 0; width: 120px; height: 100%;
+            border-left: 4px solid var(--accent); border-bottom: 4px solid var(--accent);
+            border-bottom-left-radius: 30px; opacity: 0.5; pointer-events: none;
+        }
+        .home-panel .decor-icon { bottom: -30px; left: 50%; transform: translateX(-50%); width: 70px; }
+
+        .map-panel { border-radius: 30px 150px 150px 30px; }
+        .map-panel::after {
+            content: ''; position: absolute; left: 0; bottom: 0; width: 80px; height: 100%;
+            border-left: 4px solid var(--accent); border-bottom: 4px solid var(--accent);
+            border-bottom-left-radius: 30px; opacity: 0.5; pointer-events: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero-section { flex-direction: column; text-align: center; justify-content: center; }
+            .hero-title { font-size: 50px; }
+            .hero-subtitle { font-size: 28px; }
+            .hero-phones { margin-top: 40px; width: 100%; height: 350px; display: flex; justify-content: center; }
+            .phone-back { right: 50px; width: 180px; }
+            .phone-front { left: auto; width: 200px; }
+            
+            .meta-bar { justify-content: flex-start; }
+            
+            .showcase-panel, .panel-reverse { 
+                flex-direction: column; text-align: center; height: auto; 
+                padding: 40px 20px 0 20px; border-radius: 24px; 
+            }
+            .panel-text { width: 100%; margin-bottom: 30px; }
+            .panel-visual { width: 100%; height: 250px; }
+            .mockup-img { bottom: 0; width: 200px; }
+            
+            .map-panel { border-radius: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation -->
+        <div class="top-bar">
+            <a href="index.html" class="back-btn"><span>‹</span> BACK</a>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">PawPin</h1>
+                <h2 class="hero-subtitle">One post<br>can bring<br>them home</h2>
+                <!-- تم التعديل هنا: تحويل الـ div إلى a مع إضافة الرابط -->
+                <a href="https://testflight.apple.com/join/HvfAqsde" target="_blank" class="badge">
+                    <img src="apptest.png" alt="TestFlight">
+                    <span>Live on TestFlight</span>
+                </a>
+            </div>
+            <div class="hero-phones">
+                <img src="f2.png" alt="Map Interface" class="phone-back">
+                <img src="f1.png" alt="Home Interface" class="phone-front">
+            </div>
+        </div>
+
+        <!-- Meta Data Bar -->
+        <div class="meta-bar">
+            <div class="meta-item">
+                <div class="meta-icon"><img src="time.png" alt="Duration"></div>
+                <div class="meta-text">
+                    <span>Duration</span>
+                    <strong>4 Weeks</strong>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon"><img src="1avatar.png" alt="Role"></div>
+                <div class="meta-text">
+                    <span>Role</span>
+                    <strong>Designer & iOS Developer</strong>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon"><img src="Vector.png" alt="Tools"></div>
+                <div class="meta-text">
+                    <span>Tools</span>
+                    <div class="tools-row">
+                        <img src="figmaa.png" alt="Figma">
+                        <img src="supap.png" alt="Supabase">
+                        <img src="xx.png" alt="Xcode">
+                        <img src="sketch1.png" alt="Sketch">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overview -->
+        <h2 class="section-header">Overview</h2>
+        <p class="overview-text">PawPin is a mobile application designed to help reunite lost pets with their owners. By combining community reports, location-based search, and AI-powered image matching, the app makes the recovery process faster, easier, and more reliable.</p>
+
+        <!-- Cards -->
+        <div class="cards-grid">
+            <div class="info-card">
+                <h3>Challenge</h3>
+                <p>Pet owners often struggle to find their lost pets due to scattered information across social media and unorganized search methods.</p>
+            </div>
+            <div class="info-card">
+                <h3>Solution</h3>
+                <p>We designed PawPin as a centralized platform that allows users to report lost or found pets, browse nearby reports, and use AI image matching to increase the chances of successful reunions.</p>
+            </div>
+        </div>
+
+        <!-- Design Process -->
+        <h2 class="section-header">DESIGN PROCESS</h2>
+        <div class="flow-container">
+            <h3 style="font-family: 'Inter', sans-serif; font-size: 22px; margin-bottom: 30px;">User Flow</h3>
+            
+            <div class="flow-item">
+                <h4>Flow 1: Report a Lost Pet</h4>
+                <p>For pet owners who lost their pets and need to report and spread the word.</p>
+                <img src="flow1.png" class="flow-img">
+            </div>
+
+            <div class="flow-item" style="margin-bottom: 0;">
+                <h4>Flow 2: Help Find a Pet</h4>
+                <p>For community members who find a pet and want to help return it.</p>
+                <img src="flow2.png" class="flow-img">
+            </div>
+        </div>
+
+        <!-- Custom Divider -->
+        <div class="modern-divider">
+            <span></span><span></span><span></span>
+        </div>
+
+        <!-- Showcase Screens -->
+        <div class="showcase-grid">
+            
+            <!-- Splash Screen -->
+            <div class="showcase-panel splash-panel">
+                <div class="panel-visual">
+                    <img src="s_paw.png" class="decor-icon">
+                    <img src="f3.png" class="mockup-img">
+                </div>
+                <div class="panel-text">
+                    <h3>Splash Screen</h3>
+                    <p>The entry point that welcomes users and introduces the app.</p>
+                </div>
+            </div>
+
+            <!-- Home Feed -->
+            <div class="showcase-panel home-panel panel-reverse">
+                <div class="panel-visual">
+                    <img src="symbols_home.png" class="decor-icon">
+                    <img src="f1.png" class="mockup-img">
+                </div>
+                <div class="panel-text">
+                    <h3>Home Feed</h3>
+                    <p>Browse nearby lost pets and Rewarded posts.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Map -->
+            <div class="showcase-panel map-panel">
+                <div class="panel-visual">
+                    <img src="f5.png" class="mockup-img">
+                </div>
+                <div class="panel-text">
+                    <h3>Interactive Map</h3>
+                    <p>Explore lost and found pets based on location.</p>
+                </div>
+            </div>
+
+            <!-- Pet Details -->
+            <div class="showcase-panel details-panel panel-reverse">
+                <div class="panel-visual">
+                    <img src="f6.png" class="mockup-img">
+                </div>
+                <div class="panel-text">
+                    <h3>Pet Details</h3>
+                    <p>View complete pet information and contact the owner.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

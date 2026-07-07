@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WalkerGates Case Study | Layan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* المتغيرات */
+        :root {
+            --bg-deep: #05080a;      
+            --bg-surface: #0f1519;   
+            --teal-neon: #38c8c8;    
+            --teal-dark: #163636;    
+            --text-main: #f0f4f8;    
+            --text-muted: #889ba8;   
+        }
+
+        /* الإعدادات الأساسية (مُحسنة للأداء) */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--bg-deep); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Archivo Black', sans-serif; letter-spacing: -0.5px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+        /* Navigation */
+        .nav-wrapper { padding: 40px 0; display: flex; justify-content: flex-start; }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 28px; border-radius: 50px;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+            color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        .btn-back:hover { background: var(--teal-neon); color: #000; transform: translateX(-5px); border-color: transparent; }
+        .btn-back svg { width: 18px; height: 18px; transition: 0.3s; }
+        .btn-back:hover svg { stroke: #000; }
+
+        /* Hero Section (مرتب وخفيف على المتصفح) */
+        .hero { 
+            display: flex; align-items: center; justify-content: space-between; 
+            min-height: 65vh; gap: 40px; position: relative;
+            margin-bottom: 80px;
+        }
+
+        /* خلفية الإضاءة بدون فلاتر ثقيلة */
+        .hero::before {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle at 70% 50%, rgba(56, 200, 200, 0.08) 0%, rgba(0,0,0,0) 60%);
+            top: 0; left: 0; z-index: -1; pointer-events: none;
+        }
+
+        .hero-content { flex: 0 1 45%; }
+        
+        /* تصغير العنوان وتحديد حجمه بذكاء */
+        .hero-title { 
+            font-size: clamp(40px, 5vw, 65px); 
+            line-height: 1.1; 
+            margin-bottom: 15px; 
+            text-transform: uppercase; 
+            word-wrap: break-word;
+        }
+        
+        .hero-subtitle { 
+            font-size: clamp(16px, 2vw, 22px); 
+            color: var(--teal-neon); 
+            font-family: 'Inter', sans-serif; 
+            font-weight: 400; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            margin-bottom: 30px; 
+        }
+        
+        .section-desc { font-size: 17px; color: var(--text-muted); max-width: 700px; font-weight: 300; line-height: 1.7; }
+
+        .hero-visual { 
+            flex: 0 1 50%; 
+            display: flex; 
+            justify-content: flex-end; 
+            align-items: center;
+            transform: translateZ(0); /* تسريع الهاردوير لمنع التعليق */
+        }
+        
+        .hero-img { 
+            width: 100%; 
+            max-width: 600px; 
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); /* خففت الظل شوي لتسريع الأداء */
+        }
+
+        /* Overview Section */
+        .overview-section { margin-bottom: 80px; }
+        .overview-section h2 { font-size: 34px; margin-bottom: 15px; color: #fff; }
+        .overview-section p { font-size: 18px; color: #fff; font-weight: 600; line-height: 1.5; max-width: 900px; }
+
+        /* Meta Bar */
+        .meta-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+            background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden;
+            margin-bottom: 100px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .meta-item { background: var(--bg-surface); padding: 30px; display: flex; align-items: flex-start; gap: 20px; transition: 0.3s; }
+        .meta-item:hover { background: #131a1f; }
+        .meta-icon-box { background: rgba(56, 200, 200, 0.1); padding: 12px; border-radius: 12px; display: flex; justify-content: center; align-items: center; border: 1px solid rgba(56, 200, 200, 0.2); }
+        .meta-icon-box img { width: 24px; height: 24px; object-fit: contain; }
+        .meta-info h5 { font-family: 'Inter', sans-serif; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 600; }
+        .meta-info p { font-size: 15px; color: var(--text-main); font-weight: 500; }
+        .tools-flex { display: flex; gap: 10px; }
+        .tools-flex img { width: 24px; height: 24px; border-radius: 6px; }
+
+        /* Cards Grid */
+        .info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 100px; }
+        .info-card {
+            background: linear-gradient(180deg, var(--bg-surface) 0%, rgba(15,21,25,0) 100%);
+            border: 1px solid rgba(255,255,255,0.03); border-top: 2px solid var(--teal-neon);
+            padding: 40px; border-radius: 24px; transition: 0.3s;
+            will-change: transform; /* تمنع التعليق عند تمرير الماوس */
+        }
+        .info-card:hover { transform: translateY(-5px); background: var(--bg-surface); border-color: rgba(56, 200, 200, 0.3); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .info-card h3 { font-size: 22px; margin-bottom: 15px; }
+        .info-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+        /* Final UI Showcase */
+        .section-padding { padding: 40px 0 100px 0; }
+        .section-header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 80px; }
+        .section-title { font-size: 40px; margin-bottom: 15px; }
+
+        .showcase-wrapper { display: flex; flex-direction: column; gap: 120px; }
+        
+        .feature-row { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .feature-row.reverse { flex-direction: row-reverse; }
+
+        .feature-text { flex: 0 1 45%; }
+        .feature-num { font-family: 'Archivo Black', sans-serif; font-size: 70px; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.08); line-height: 1; margin-bottom: -15px; position: relative; z-index: -1; }
+        .feature-text h3 { font-size: 32px; margin-bottom: 15px; color: var(--text-main); }
+        .feature-text p { font-size: 16px; color: var(--text-muted); font-weight: 300; line-height: 1.7; }
+
+        .feature-visual { flex: 0 1 50%; display: flex; justify-content: center; position: relative; transform: translateZ(0); }
+        
+        /* إضاءة سينمائية خفيفة جداً ومحسنة الأداء (بدون Blur) */
+        .glow-spot {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 100%; height: 100%; 
+            background: radial-gradient(circle, rgba(56, 200, 200, 0.15) 0%, rgba(0,0,0,0) 60%);
+            z-index: 0; pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .feature-row:hover .glow-spot { opacity: 0.3; }
+        
+        .mockup-phone { 
+            position: relative; z-index: 2; width: 100%; max-width: 260px;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+            transition: transform 0.4s ease;
+        }
+        .feature-row:hover .mockup-phone { transform: translateY(-8px); }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; justify-content: center; padding-top: 20px; margin-bottom: 60px; }
+            .hero-content, .hero-visual { flex: 1 1 100%; }
+            .hero-visual { justify-content: center; margin-top: 40px; }
+            
+            .overview-section { text-align: center; }
+            .overview-section p { margin: 0 auto; font-size: 16px; }
+
+            .meta-grid { grid-template-columns: 1fr; gap: 1px; }
+            .info-cards { grid-template-columns: 1fr; gap: 20px; }
+            
+            .feature-row, .feature-row.reverse { flex-direction: column; text-align: center; gap: 40px; }
+            .feature-text, .feature-visual { flex: 1 1 100%; }
+            .feature-num { display: none; }
+            .showcase-wrapper { gap: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Navigation -->
+        <div class="nav-wrapper">
+            <a href="index.html" class="btn-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Back to Portfolio
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">WalkerGates</h1>
+                <h2 class="hero-subtitle">Step Up or Step Aside</h2>
+                <p class="section-desc">A gamified fitness experience transforming everyday walks into exciting challenges.</p>
+            </div>
+            <div class="hero-visual">
+                <img src="walkerf1.png" alt="WalkerGates App Concept" class="hero-img">
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="overview-section">
+            <h2>Overview</h2>
+            <p>WalkerGates is a location-based iOS game that encourages people to stay active by turning walking into a competitive experience. Players capture virtual gates placed along walking tracks, making physical activity more engaging through strategy and friendly competition.</p>
+        </div>
+
+        <!-- Meta Grid -->
+        <div class="meta-grid">
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="w2_time.png" alt="Time"></div>
+                <div class="meta-info">
+                    <h5>Timeline</h5>
+                    <p>4 Weeks</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="w2_avatar.png" alt="Role"></div>
+                <div class="meta-info">
+                    <h5>My Role</h5>
+                    <p>UI/UX Designer & iOS Dev</p>
+                </div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-icon-box"><img src="2Vector.png" alt="Tools"></div>
+                <div class="meta-info">
+                    <h5>Tech Stack</h5>
+                    <div class="tools-flex">
+                        <img src="figmaa.png" alt="Figma">
+                        <img src="xx.png" alt="Xcode">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge & Solution -->
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>The Challenge</h3>
+                <p>Many people struggle to stay motivated while walking because traditional fitness apps focus only on tracking activity rather than making movement enjoyable.</p>
+            </div>
+            <div class="info-card">
+                <h3>The Solution</h3>
+                <p>We designed a gamified experience where players compete to capture virtual gates while walking, transforming outdoor activity into an engaging and rewarding adventure.</p>
+            </div>
+        </div>
+
+        <!-- Final UI Showcase -->
+        <div class="section-padding">
+            <div class="section-header">
+                <h2 class="section-title">Final UI Design</h2>
+                <p class="section-desc">A deep dive into the core screens and interactions that make WalkerGates an immersive fitness game.</p>
+            </div>
+
+            <div class="showcase-wrapper">
+                
+                <!-- Splash Screen -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <div class="feature-num">01</div>
+                        <h3>Splash Screen</h3>
+                        <p>A bold and energetic entry point. It instantly immerses the user in the "cyber-fitness" vibe, building anticipation before stepping into the map.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="glow-spot"></div>
+                        <img src="w1.png" alt="Splash Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Battle Screen -->
+                <div class="feature-row reverse">
+                    <div class="feature-text">
+                        <div class="feature-num">02</div>
+                        <h3>Gate Battle</h3>
+                        <p>The core gameplay loop. A clean, dark-mode map interface highlights the glowing gates, allowing players to focus completely on their territory and competition.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="glow-spot" style="background: radial-gradient(circle, rgba(229, 62, 62, 0.1) 0%, rgba(0,0,0,0) 60%);"></div>
+                        <img src="w3.png" alt="Battle Screen" class="mockup-phone">
+                    </div>
+                </div>
+
+                <!-- Reward System -->
+                <div class="feature-row">
+                    <div class="feature-text">
+                        <div class="feature-num">03</div>
+                        <h3>Reward System</h3>
+                        <p>Positive reinforcement is key. A satisfying pop-up UI rewards players with points and achievements, turning physical effort into instant digital gratification.</p>
+                    </div>
+                    <div class="feature-visual">
+                        <div class="glow-spot"></div>
+                        <img src="w4.png" alt="Reward System" class="mockup-phone">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
